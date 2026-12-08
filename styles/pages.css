@@ -187,6 +187,9 @@
 .vm-f textarea { min-height: 120px; resize: vertical; }
 .vm-f input:focus, .vm-f select:focus, .vm-f textarea:focus { outline: none; border-color: var(--vm-ink); }
 .vm-note { font-size: 13px; color: var(--vm-muted); }
+.vm-f .vm-note:not(:empty) { margin-top: 6px; color: var(--vm-bronze); }
+.vm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.vm-f option:disabled { color: #b8aea2; }
 .vm-sent { display: none; margin-top: 20px; padding: 16px 20px; border: 1px solid var(--vm-bronze); background: var(--vm-sand); }
 .vm-sent.is-visible { display: block; }
 .vm-sent a { text-decoration: underline; }

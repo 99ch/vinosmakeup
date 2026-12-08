@@ -11,6 +11,12 @@
 </head>
 
 <body>
+  <!-- ==================== CHARGEMENT (remplacé dès que la session est connue) ==================== -->
+  <p id="loading" class="ad-login">
+    <span class="ad-card"><span class="ad-brand">VINO'S <span>Admin</span></span>
+      <span id="loading-msg" class="ad-muted">Chargement…</span></span>
+  </p>
+
   <!-- ==================== CONNEXION ==================== -->
   <main id="login" class="ad-login" hidden>
     <form id="login-form" class="ad-card">
@@ -117,6 +123,15 @@
     </section>
   </div>
 
+  <script>
+    // Toute erreur s'affiche à l'écran plutôt qu'une page vide.
+    window.addEventListener('error', function (e) {
+      var msg = document.getElementById('loading-msg');
+      if (msg && !document.getElementById('loading').hidden) {
+        msg.textContent = 'Erreur de chargement : ' + (e.message || 'script introuvable') + '. Rechargez la page.';
+      }
+    }, true);
+  </script>
   <script src="scripts/vendor/supabase-2.45.4.min.js"></script>
   <script src="scripts/supabase-config.js"></script>
   <script src="scripts/admin.js"></script>

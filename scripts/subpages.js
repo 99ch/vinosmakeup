@@ -155,18 +155,52 @@
     });
   }
 
-  // --- Rendez-vous : la demande part sur WhatsApp, déjà rédigée ---
+  // --- Rendez-vous : la demande est enregistrée (Supabase), sinon elle part sur WhatsApp ---
   var booking = document.getElementById('booking-form');
   if (booking) {
-    var date = booking.elements.date;
-    date.min = new Date().toISOString().split('T')[0];
+    var SB = window.VM_SUPABASE && window.VM_SUPABASE.url ? window.VM_SUPABASE : null;
+    var f = booking.elements;
+    var sent = document.getElementById('booking-sent');
+    var submit = booking.querySelector('button[type="submit"]');
+    var blocked = [];
 
-    var wanted = new URLSearchParams(window.location.search).get('service');
-    if (wanted) booking.elements.service.value = wanted;
+    function localDay(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
-    booking.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = booking.elements;
+    function api(path, options) {
+      options = options || {};
+      options.headers = Object.assign({
+        apikey: SB.key,
+        Authorization: 'Bearer ' + SB.key,
+        'Content-Type': 'application/json'
+      }, options.headers);
+      return fetch(SB.url.replace(/\/$/, '') + '/rest/v1/' + path, options).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res;
+      });
+    }
+
+    // Grise les heures passées et les créneaux bloqués par le salon.
+    function refreshTimes() {
+      var day = f.date.value;
+      var today = localDay(new Date());
+      var now = new Date().getHours() + ':' + String(new Date().getMinutes()).padStart(2, '0');
+      var wholeDay = blocked.some(function (b) { return b.day === day && !b.time; });
+      Array.prototype.forEach.call(f.time.options, function (opt) {
+        if (!opt.value) return;
+        var off =
+          wholeDay ||
+          (day === today && opt.value.padStart(5, '0') <= now.padStart(5, '0')) ||
+          blocked.some(function (b) { return b.day === day && b.time && b.time.slice(0, 5) === opt.value; });
+        opt.disabled = off;
+        if (off && f.time.value === opt.value) f.time.value = '';
+      });
+      var info = document.getElementById('booking-day-info');
+      if (info) info.textContent = wholeDay ? 'Le salon est fermé ce jour-là, choisissez une autre date.' : '';
+    }
+
+    function whatsappLink() {
       var lines = [
         "Bonjour VINO'S MAKEUP, je souhaite prendre rendez-vous.",
         '',
@@ -177,14 +211,76 @@
         'Heure : ' + f.time.value
       ];
       if (f.message.value.trim()) lines.push('Message : ' + f.message.value.trim());
+      return WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+    }
 
-      var link = WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+    function sendWhatsapp(link) {
       window.open(link, '_blank', 'noopener');
       showSent(
-        document.getElementById('booking-sent'),
+        sent,
         '<strong>Votre demande est prête dans WhatsApp.</strong> Envoyez le message pour qu’elle nous parvienne. ' +
           'Si WhatsApp ne s’est pas ouvert, <a href="' + link + '" target="_blank" rel="noopener">cliquez ici</a>.'
       );
+    }
+
+    f.date.min = localDay(new Date());
+    var max = new Date();
+    max.setDate(max.getDate() + 180);
+    f.date.max = localDay(max);
+    var dayInfo = el('p', 'vm-note');
+    dayInfo.id = 'booking-day-info';
+    f.date.parentNode.appendChild(dayInfo);
+    f.date.addEventListener('change', refreshTimes);
+
+    var wanted = new URLSearchParams(window.location.search).get('service');
+    if (wanted) f.service.value = wanted;
+
+    if (SB) {
+      submit.textContent = 'Envoyer ma demande';
+      api('blocked_slots?select=day,time&day=gte.' + localDay(new Date()))
+        .then(function (res) { return res.json(); })
+        .then(function (rows) { blocked = rows; refreshTimes(); })
+        .catch(function () {});
+    }
+
+    booking.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.website && f.website.value) return; // champ piège anti-robots
+      var link = whatsappLink();
+      if (!SB) return sendWhatsapp(link);
+
+      submit.disabled = true;
+      submit.textContent = 'Envoi…';
+      api('appointments', {
+        method: 'POST',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          firstname: f.firstname.value.trim(),
+          lastname: f.lastname.value.trim(),
+          phone: f.phone.value.trim(),
+          service: f.service.value,
+          day: f.date.value,
+          time: f.time.value,
+          message: f.message.value.trim() || null
+        })
+      })
+        .then(function () {
+          booking.reset();
+          refreshTimes();
+          showSent(
+            sent,
+            '<strong>Votre demande est bien enregistrée et nous a été transmise.</strong> ' +
+              'Nous vous confirmons le créneau sur WhatsApp ou par téléphone.'
+          );
+        })
+        .catch(function () {
+          // Créneau bloqué entre-temps ou service indisponible : on bascule sur WhatsApp.
+          sendWhatsapp(link);
+        })
+        .then(function () {
+          submit.disabled = false;
+          submit.textContent = 'Envoyer ma demande';
+        });
     });
   }
 

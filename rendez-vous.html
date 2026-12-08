@@ -776,7 +776,7 @@
             <div class="vm-crumbs"><a href="index.html">Accueil</a><span>/</span>Rendez-vous</div>
             <section class="vm-phead">
                 <h1>Rendez-vous</h1>
-                <p>Choisissez votre soin et votre créneau. Votre demande arrive directement sur notre WhatsApp.</p>
+                <p>Choisissez votre soin et votre créneau. Votre demande arrive directement au salon, nous vous confirmons le rendez-vous.</p>
             </section>
             <section class="vm-layout">
                 <div>
@@ -793,7 +793,8 @@
                             <div class="vm-f"><label for="date">Date souhaitée *</label><input id="date" name="date" type="date" required></div>
                             <div class="vm-f"><label for="time">Heure souhaitée *</label><select id="time" name="time" required><option value="">Choisir une heure</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option></select></div>
                         </div>
-                        <div class="vm-f"><label for="message">Précisions (facultatif)</label><textarea id="message" name="message"></textarea></div>
+                        <div class="vm-f"><label for="message">Précisions (facultatif)</label><textarea id="message" name="message" maxlength="1000"></textarea></div>
+<div class="vm-hp" aria-hidden="true"><label for="website">Site web</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                         <button class="vm-btn" type="submit">Envoyer ma demande sur WhatsApp</button>
                         <p class="vm-note">Votre demande devient une réservation une fois le créneau confirmé par notre équipe.</p>
                     </form>
@@ -804,8 +805,8 @@
                         <h3>Comment ça marche</h3>
                         <ol class="vm-steps">
                             <li><span>1</span><div><b>Remplissez la demande</b>Soin, jour et heure souhaités.</div></li>
-                            <li><span>2</span><div><b>Envoyez-la sur WhatsApp</b>Le message est déjà rédigé.</div></li>
-                            <li><span>3</span><div><b>Recevez la confirmation</b>Nous validons ou proposons le créneau le plus proche.</div></li>
+                            <li><span>2</span><div><b>Envoyez-la</b>Elle arrive directement au salon.</div></li>
+                            <li><span>3</span><div><b>Recevez la confirmation</b>Sur WhatsApp ou par téléphone : nous validons ou proposons le créneau le plus proche.</div></li>
                         </ol>
                     </div>
                     <div class="vm-block">
@@ -900,6 +901,7 @@
   <script src="scripts/vendor/ScrollTrigger-3.12.4.min.js"></script>
   <script defer src="scripts/main.js"></script>
 
+  <script src="scripts/supabase-config.js" defer></script>
   <script src="scripts/subpages.js" defer></script>
 </body>
 

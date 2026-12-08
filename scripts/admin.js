@@ -10,6 +10,7 @@
 
   var cfg = window.VM_SUPABASE || {};
   if (!cfg.url || !cfg.key || !window.supabase) {
+    document.getElementById('loading').hidden = true;
     document.getElementById('not-configured').hidden = false;
     return;
   }
@@ -95,11 +96,13 @@
 
   // --- Connexion ---
   function showLogin() {
+    $('loading').hidden = true;
     $('app').hidden = true;
     $('login').hidden = false;
   }
 
   function showApp(session) {
+    $('loading').hidden = true;
     $('login').hidden = true;
     $('app').hidden = false;
     $('user-email').textContent = session.user.email;
@@ -116,8 +119,18 @@
         ? 'Impossible de vérifier le compte : ' + res.error.message
         : "Ce compte n'a pas accès à l'administration.";
       db.auth.signOut();
+    }, function () {
+      showLogin();
+      $('login-error').textContent = 'Supabase est injoignable. Vérifiez la connexion internet puis rechargez la page.';
     });
   }
+
+  // Si la session tarde (réseau lent ou bloqué), on affiche quand même la connexion.
+  setTimeout(function () {
+    if ($('loading').hidden) return;
+    showLogin();
+    $('login-error').textContent = 'La connexion à Supabase est lente. Si la connexion échoue, rechargez la page.';
+  }, 8000);
 
   $('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -128,6 +141,9 @@
     db.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (res) {
       btn.disabled = false;
       if (res.error) $('login-error').textContent = 'E-mail ou mot de passe incorrect.';
+    }, function () {
+      btn.disabled = false;
+      $('login-error').textContent = 'Supabase est injoignable. Vérifiez la connexion internet.';
     });
   });
 

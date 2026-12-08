@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <title>Admin rendez-vous - VINO'S MAKEUP</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link href="images/logo1.png" rel="shortcut icon" type="image/x-icon">
+  <link href="styles/admin.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+  <!-- ==================== CONNEXION ==================== -->
+  <main id="login" class="ad-login" hidden>
+    <form id="login-form" class="ad-card">
+      <div class="ad-brand">VINO'S <span>Admin</span></div>
+      <p class="ad-muted">Connectez-vous pour gérer les rendez-vous.</p>
+      <label class="ad-f">E-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label class="ad-f">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="ad-btn" type="submit">Se connecter</button>
+      <p id="login-error" class="ad-error" role="alert"></p>
+    </form>
+  </main>
+
+  <p id="not-configured" class="ad-login" hidden>
+    <span class="ad-card">Supabase n'est pas encore configuré : renseignez <code>scripts/supabase-config.js</code>
+      (voir <code>supabase/schema.sql</code>).</span>
+  </p>
+
+  <!-- ==================== TABLEAU DE BORD ==================== -->
+  <div id="app" hidden>
+    <header class="ad-top">
+      <div class="ad-brand">VINO'S <span>Admin</span></div>
+      <nav class="ad-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="list" class="is-on">Rendez-vous <b id="pending-count"></b></button>
+        <button type="button" role="tab" data-tab="new">Nouveau rdv</button>
+        <button type="button" role="tab" data-tab="blocks">Créneaux bloqués</button>
+      </nav>
+      <div class="ad-user"><span id="user-email"></span><button type="button" id="logout" class="ad-link">Déconnexion</button></div>
+    </header>
+
+    <!-- Liste -->
+    <section data-panel="list" class="ad-panel">
+      <div class="ad-filters">
+        <label class="ad-f">Période
+          <select id="f-period">
+            <option value="upcoming">À venir</option>
+            <option value="today">Aujourd'hui</option>
+            <option value="week">7 prochains jours</option>
+            <option value="past">Passés</option>
+            <option value="all">Tous</option>
+          </select>
+        </label>
+        <label class="ad-f">Statut
+          <select id="f-status">
+            <option value="">Tous</option>
+            <option value="en_attente">En attente</option>
+            <option value="confirme">Confirmé</option>
+            <option value="annule">Annulé</option>
+            <option value="termine">Terminé</option>
+          </select>
+        </label>
+        <label class="ad-f ad-grow">Recherche<input id="f-search" type="search" placeholder="Nom, téléphone, soin"></label>
+        <button type="button" id="refresh" class="ad-btn is-ghost">Actualiser</button>
+      </div>
+      <p id="list-error" class="ad-error" role="alert"></p>
+      <div id="list"></div>
+    </section>
+
+    <!-- Nouveau rendez-vous -->
+    <section data-panel="new" class="ad-panel" hidden>
+      <form id="new-form" class="ad-form">
+        <h2>Ajouter un rendez-vous</h2>
+        <p class="ad-muted">Pour un rendez-vous pris par téléphone ou au salon.</p>
+        <div class="ad-two">
+          <label class="ad-f">Prénom *<input name="firstname" required maxlength="80"></label>
+          <label class="ad-f">Nom *<input name="lastname" required maxlength="80"></label>
+        </div>
+        <label class="ad-f">Téléphone *<input name="phone" type="tel" placeholder="+229" required maxlength="30"></label>
+        <label class="ad-f">Soin *<select name="service" required data-services></select></label>
+        <div class="ad-two">
+          <label class="ad-f">Date *<input name="day" type="date" required></label>
+          <label class="ad-f">Heure *<select name="time" required data-slots></select></label>
+        </div>
+        <label class="ad-f">Statut
+          <select name="status">
+            <option value="confirme">Confirmé</option>
+            <option value="en_attente">En attente</option>
+          </select>
+        </label>
+        <label class="ad-f">Note interne<textarea name="note" maxlength="1000"></textarea></label>
+        <p id="new-warning" class="ad-warn"></p>
+        <button class="ad-btn" type="submit">Enregistrer</button>
+        <p id="new-msg" class="ad-ok" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Créneaux bloqués -->
+    <section data-panel="blocks" class="ad-panel" hidden>
+      <form id="block-form" class="ad-form">
+        <h2>Bloquer un créneau</h2>
+        <p class="ad-muted">Congés, pause, jour férié : le créneau n'est plus proposé sur le site.</p>
+        <div class="ad-two">
+          <label class="ad-f">Du *<input name="from" type="date" required></label>
+          <label class="ad-f">Au (facultatif)<input name="to" type="date"></label>
+        </div>
+        <label class="ad-f">Heure
+          <select name="time" data-slots data-allday></select>
+        </label>
+        <label class="ad-f">Motif<input name="reason" maxlength="200" placeholder="Congés, formation…"></label>
+        <button class="ad-btn" type="submit">Bloquer</button>
+        <p id="block-msg" class="ad-ok" role="status"></p>
+      </form>
+      <h2 class="ad-h2">Créneaux bloqués à venir</h2>
+      <ul id="blocks" class="ad-blocks"></ul>
+    </section>
+  </div>
+
+  <script src="scripts/vendor/supabase-2.45.4.min.js"></script>
+  <script src="scripts/supabase-config.js"></script>
+  <script src="scripts/admin.js"></script>
+</body>
+
+</html>

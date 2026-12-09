@@ -121,6 +121,14 @@
 .vm-split .vm-media { height: 560px; }
 .vm-main .vm-split h2 { margin: 12px 0 24px; font-size: 56px; }
 .vm-split p { max-width: 520px; color: var(--vm-muted); }
+.vm-split p + p { margin-top: 16px; }
+.vm-split .vm-acts { margin-top: 32px; }
+.vm-split.is-rev { grid-template-columns: 1.1fr 0.9fr; }
+.vm-split .vm-media img { object-position: 50% 20%; }
+
+/* ---------- Bande de photos (à propos) ---------- */
+.vm-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 80px; }
+.vm-strip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; background: var(--vm-sand); }
 .vm-facts { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin: 36px 0 0; border-top: 1px solid var(--vm-line); }
 .vm-facts div { padding: 16px 0; border-bottom: 1px solid var(--vm-line); }
 .vm-facts dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vm-bronze); }
@@ -236,7 +244,9 @@
   .vm-main .vm-phead h1 { font-size: 64px; }
   .vm-row { grid-template-columns: 1fr; gap: 24px; }
   .vm-row .vm-media { height: 260px; }
-  .vm-split .vm-media { height: 320px; }
+  .vm-split .vm-media { height: 420px; }
+  .vm-split.is-rev { grid-template-columns: 1fr; }
+  .vm-strip { grid-template-columns: 1fr 1fr; padding-bottom: 56px; }
   .vm-main .vm-split h2, .vm-main .vm-sec-head h2 { font-size: 40px; }
   .vm-grid3 { grid-template-columns: 1fr; }
   .vm-quote p { font-size: 28px; }

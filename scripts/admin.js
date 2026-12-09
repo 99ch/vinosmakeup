@@ -3,7 +3,7 @@
 // Page admin : connexion, liste des rendez-vous, ajout manuel, créneaux bloqués.
 // Les droits sont vérifiés côté Supabase (supabase/schema.sql), pas ici.
 (function () {
-  var SERVICES = ['Cils', 'Sourcils', 'Ongles', 'Épilation', 'Maquillage durable', 'Soins du corps'];
+  var SERVICES = ['Cils', 'Sourcils', 'Ongles', 'Épilation', 'Maquillage durable', 'Soins du corps', 'Attache de foulard'];
   var SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
   var STATUSES = { en_attente: 'En attente', confirme: 'Confirmé', annule: 'Annulé', termine: 'Terminé' };
   var SALON = "VINO'S MAKEUP";

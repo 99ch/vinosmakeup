@@ -15,7 +15,8 @@
 - [ ] Alerte WhatsApp : CallMeBot est fermé aux nouveaux comptes (décembre 2026). Pistes : bot Telegram (gratuit), TextMeBot, ou WhatsApp Cloud API (Meta).
 
 ## Contenu
-- [ ] Photos des sous-pages dans `images/pages/` : `services-cils`, `-sourcils`, `-ongles`, `-epilation`, `-maquillage`, `-corps`, `histoire-salon` (`.webp`).
-- [ ] Photos de la galerie dans `images/galerie/` + une ligne par photo dans `scripts/gallery-data.js`.
+- [ ] Photos des sous-pages dans `images/pages/` : `services-cils`, `-sourcils`, `-ongles`, `-epilation`, `-maquillage`, `-corps` (`.webp`). `histoire-salon` est en place.
+- [x] Photos de la galerie (39 photos) et page À propos du fondateur.
+- [ ] Compléter la page À propos (année de création, parcours, nombre d'élèves formées) et décider pour la vidéo de vinosimg.
 - [ ] Confirmer les horaires (« Lun – Sam, 09:00 – 19:00 », dimanche sur rendez-vous).
 - [ ] Lien du menu qui pointe encore vers `#` (`contact.html`, `conditions-utilisation.html`).

@@ -40,6 +40,10 @@
   var grid = document.getElementById('gallery-grid');
   if (grid) {
     var CATEGORIES = [
+      ['makeup', 'Maquillage'],
+      ['mariee', 'Mariées'],
+      ['visage', 'Soins du visage'],
+      ['formation', 'Formation'],
       ['cils', 'Cils'],
       ['sourcils', 'Sourcils'],
       ['ongles', 'Ongles'],

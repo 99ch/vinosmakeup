@@ -137,3 +137,33 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
+
+/* --------------------------------------------------------------------------
+   4. Service 07 (Attache de foulard)
+   Même effet que les six autres points de la grande image : au survol, la
+   carte 07 s'affiche et les autres se masquent (et inversement).
+   -------------------------------------------------------------------------- */
+document.addEventListener("DOMContentLoaded", function () {
+  const spot = document.querySelector(".hover-button-grid._7");
+  const card = document.querySelector(".team15_item._7");
+  if (!spot || !card) return;
+  const desktop = window.matchMedia("(min-width: 992px)");
+
+  function setCard(el, on) {
+    el.style.display = on ? "grid" : "none";
+    el.style.opacity = on ? "1" : "0";
+  }
+
+  spot.addEventListener("mouseenter", function () {
+    if (!desktop.matches) return;
+    document.querySelectorAll(".team15_item").forEach(function (el) {
+      setCard(el, el === card);
+    });
+  });
+  document.querySelectorAll(".hover-button-grid:not(._7)").forEach(function (other) {
+    other.addEventListener("mouseenter", function () {
+      if (desktop.matches) setCard(card, false);
+    });
+  });
+});

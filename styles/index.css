@@ -404,3 +404,31 @@ select {
   line-height: 1.2;
   white-space: nowrap;
 }
+
+
+/* --- Service 07 (Attache de foulard) : point et carte ajoutés hors Webflow --- */
+.team15_item._7 {
+  z-index: 7;
+  grid-column-gap: 2rem;
+  grid-row-gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  display: grid;
+}
+.hover-button-grid._7 {
+  z-index: 3;
+  width: 5vw;
+  position: absolute;
+  top: 20%;
+  left: 27%;
+  cursor: pointer;
+}
+@media (min-width: 992px) {
+  .team15_item._7 { display: none; opacity: 0; transition: opacity 0.3s ease; }
+}
+@media screen and (max-width: 991px) {
+  .hover-button-grid._7 { display: none; }
+  .team15_item._7 { position: static; }
+}
+@media screen and (max-width: 767px) {
+  .team15_item._7 { flex-flow: wrap-reverse; display: flex; }
+}

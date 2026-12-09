@@ -59,9 +59,7 @@ create table if not exists public.appointments (
   firstname text not null check (char_length(firstname) between 1 and 80),
   lastname text not null check (char_length(lastname) between 1 and 80),
   phone text not null check (char_length(phone) between 6 and 30),
-  service text not null check (service in (
-    'Cils', 'Sourcils', 'Ongles', 'Épilation', 'Maquillage durable', 'Soins du corps'
-  )),
+  service text not null,
   day date not null,
   time time not null,
   message text check (char_length(message) <= 1000),
@@ -70,6 +68,14 @@ create table if not exists public.appointments (
   source text not null default 'site' check (source in ('site', 'admin')),
   note text check (char_length(note) <= 1000)
 );
+
+-- Liste des soins (à garder alignée avec rendez-vous.html et scripts/admin.js).
+alter table public.appointments drop constraint if exists appointments_service_check;
+alter table public.appointments add constraint appointments_service_check check (service in (
+    'Cils', 'Sourcils', 'Ongles', 'Épilation', 'Maquillage durable', 'Soins du corps',
+    'Attache de foulard'
+));
+
 create index if not exists appointments_day_idx on public.appointments (day, time);
 alter table public.appointments enable row level security;
 

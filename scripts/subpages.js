@@ -49,7 +49,8 @@
       ['ongles', 'Ongles'],
       ['epilation', 'Épilation'],
       ['maquillage', 'Maquillage durable'],
-      ['corps', 'Soins du corps']
+      ['corps', 'Soins du corps'],
+      ['foulard', 'Attache de foulard']
     ];
     var labels = {};
     CATEGORIES.forEach(function (c) { labels[c[0]] = c[1]; });

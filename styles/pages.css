@@ -263,4 +263,8 @@
   .vm-masonry { column-count: 1; }
   .vm-direct { grid-template-columns: 1fr; }
   .vm-acts .vm-btn { flex: 1 1 100%; }
+  .vm-facts { grid-template-columns: 1fr; }
+  .vm-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .vm-facts dt { flex: none; }
+  .vm-facts dd { margin: 0; font-size: 16px; line-height: 1.4; text-align: right; text-wrap: balance; }
 }
